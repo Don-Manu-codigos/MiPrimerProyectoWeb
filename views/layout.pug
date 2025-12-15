@@ -1,0 +1,59 @@
+doctype html
+html(lang="es")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title #{titulo}
+        // Enlace a la hoja de estilos
+        link(rel="stylesheet", href="/css/styles.css")
+        // Enlace a iconos (Google Material Icons)
+        link(rel="stylesheet", href="https://fonts.googleapis.com/icon?family=Material+Icons")
+
+    body
+        // --- BARRA LATERAL (SIDEBAR) ---
+        nav.sidebar
+            div.brand
+                // LOGO: Usando la ruta corregida /imagenes/logoCE.png
+                img.logo-img(src="/imagenes/logoCE.png" alt="Logo San José")
+                
+            
+            ul.menu
+                li
+                    // Enlace a la pantalla principal (Dashboard)
+                    a(href="/" class=(moduloActivo === 'inicio' ? 'active' : '')) 
+                        span.material-icons dashboard
+                        | Inicio
+                li.divider Prioridad Alta
+                li
+                    // Enlace a Cotizaciones (prioridad 1)
+                    a(href="/cotizaciones" class=(moduloActivo === 'cotizaciones' ? 'active' : '')) 
+                        span.material-icons request_quote
+                        | Cotizaciones
+                li
+                    // Enlace a Gestión de Proyectos (prioridad 2)
+                    a(href="/proyectos" class=(moduloActivo === 'proyectos' ? 'active' : '')) 
+                        span.material-icons engineering
+                        | Proyectos
+                li.divider Administración
+                li
+                    // Enlace a Facturación (prioridad 3)
+                    a(href="/facturacion" class=(moduloActivo === 'facturacion' ? 'active' : '')) 
+                        span.material-icons receipt_long
+                        | Facturación
+                li
+                    // Enlace a Clientes (prioridad 4)
+                    a(href="/clientes" class=(moduloActivo === 'clientes' ? 'active' : '')) 
+                        span.material-icons groups
+                        | Clientes
+
+        // --- CONTENIDO PRINCIPAL ---
+        main.main-content
+            header.top-bar
+                h1 #{titulo}
+                div.user-info
+                    span Administrador
+                    span.material-icons account_circle
+
+            div.container
+                // Este bloque se llena con el contenido de las otras vistas (dashboard.pug, cotizaciones.pug)
+                block contenido

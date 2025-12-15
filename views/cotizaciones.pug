@@ -1,0 +1,55 @@
+extends layout
+
+block contenido
+    div.actions-bar
+        // Botón Dorado para crear
+        a.btn-primary(href="/cotizaciones/nueva") 
+            span.material-icons add
+            | Nueva Cotización
+        
+        div.search-box
+            span.material-icons search
+            input(type="text" placeholder="Buscar cotización...")
+
+    // Tabla de Datos
+    div.table-container
+        table.custom-table
+            thead
+                tr
+                    th ID
+                    th Cliente
+                    th Proyecto / Concepto
+                    th Fecha
+                    th Monto
+                    th Estado
+                    th Acciones
+            tbody
+                // Fila de ejemplo 1
+                tr
+                    td #COT-001
+                    td Constructora Del Valle
+                    td Consultoría Fiscal Anual
+                    td 14/12/2025
+                    td $15,000 MXN
+                    td 
+                        span.badge.pendiente Pendiente
+                    td
+                        button.btn-icon
+                            span.material-icons edit
+                        button.btn-icon
+                            span.material-icons visibility
+
+                // Fila de ejemplo 2
+                tr
+                    td #COT-002
+                    td Restaurante Los Arcos
+                    td Auditoría Interna
+                    td 12/12/2025
+                    td $8,500 MXN
+                    td 
+                        span.badge.aprobado Aprobado
+                    td
+                        button.btn-icon
+                            span.material-icons edit
+                        button.btn-icon
+                            span.material-icons visibility

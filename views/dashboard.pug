@@ -1,0 +1,30 @@
+extends layout
+
+block contenido
+    div.welcome-banner
+        h2 ¡Bienvenido a Consultora Empresarial San José!
+        p Este es tu panel de control general.
+
+    // Tarjetas de Resumen (KPIs)
+    div.kpi-grid
+        div.card
+            div.card-icon(style="background-color: #e3f2fd; color: #103554")
+                span.material-icons request_quote
+            div.card-info
+                h3 12
+                p Cotizaciones Pendientes
+        
+        div.card
+            div.card-icon(style="background-color: #fff8e1; color: #C7923E")
+                span.material-icons engineering
+                
+            div.card-info
+                h3 5
+                p Proyectos Activos
+
+        div.card
+            div.card-icon(style="background-color: #e8f5e9; color: #2e7d32")
+                span.material-icons people
+            div.card-info
+                h3 28
+                p Clientes Totales
